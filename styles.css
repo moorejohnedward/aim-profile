@@ -1,0 +1,240 @@
+/* =========================================================
+   John Moore profile page styles
+   Palette (three colors only):
+     background  #f7f5f0  warm off-white
+     text        #1f2933  near-black
+     accent      #155e75  deep ocean blue (headings, links, button)
+
+   Mobile-first: the rules below are the phone layout.
+   The media query at the bottom changes them for larger screens.
+   ========================================================= */
+
+:root {
+  --color-background: #f7f5f0;
+  --color-text: #1f2933;
+  --color-accent: #155e75;
+}
+
+
+/* ---------- Body and global ---------- */
+
+body {
+  margin: 0;                    /* uses the full screen width on phones */
+  padding: 1.25rem 1rem;        /* small, comfortable padding */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  overflow-wrap: break-word;    /* long words wrap instead of scrolling sideways */
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-accent);
+  line-height: 1.25;
+}
+
+h1 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.875rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+p,
+ul {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+/* Header: photo, name and tagline */
+header {
+  margin-bottom: 1.5rem;
+}
+
+header img {
+  display: block;
+  width: 12rem;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+header p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Space and a thin divider between sections */
+section {
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-accent);
+}
+
+/* Projects: a little space between each project */
+article {
+  margin-bottom: 1.5rem;
+}
+
+article h3 {
+  margin-top: 0;
+}
+
+footer {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-accent);
+  font-size: 0.875rem;
+}
+
+
+/* ---------- Nav (flexbox) ---------- */
+
+/* The links sit in a list inside <nav>, so the flex rule goes on that list.
+   On phones the links stack, one per line. */
+nav ul {
+  display: flex;
+  flex-direction: column;       /* one link per line */
+  margin: 0 0 1rem;
+  padding: 0.5rem 0;
+  list-style: none;
+  border-top: 2px solid var(--color-accent);
+}
+
+nav a {
+  display: block;               /* the whole line is tappable, not just the word */
+  padding: 0.75rem 0;           /* tall tap target, about 48px */
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus {
+  text-decoration: underline;
+}
+
+
+/* ---------- Skills section (grid) ---------- */
+
+/* The skills are list items, so the grid rule goes on the list inside the section.
+   On phones it is one column. */
+#skills ul {
+  display: grid;
+  grid-template-columns: 1fr;   /* one column */
+  gap: 0.75rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+#skills li {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--color-accent);
+}
+
+
+/* ---------- Form ---------- */
+
+/* Each label sits above its field. */
+.contact-form p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 1.25rem;
+}
+
+.contact-form label {
+  font-weight: 600;
+}
+
+/* Full-width fields with comfortable padding */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-text);
+  border-radius: 0.25rem;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+/* Clear, visible focus state */
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus,
+.contact-form button:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-color: var(--color-accent);
+}
+
+/* On phones the button fills the width so it is easy to tap. */
+.contact-form button {
+  align-self: stretch;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-background);
+  background-color: var(--color-accent);
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background-color: var(--color-text);
+}
+
+
+/* Media query: tablets and computers (768px and wider) */
+@media (min-width: 768px) {
+  body {
+    max-width: 65ch;            /* keeps lines a comfortable length */
+    margin: 0 auto;             /* centers the page */
+    padding: 2rem 1.5rem;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  /* Nav links go back into a row */
+  nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;            /* wraps onto a second line if needed */
+    gap: 0.75rem 1.5rem;        /* even space between links */
+    padding: 1rem 0;
+  }
+
+  nav a {
+    padding: 0;
+  }
+
+  /* Skills go to two columns */
+  #skills ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Button goes back to its normal width */
+  .contact-form button {
+    align-self: flex-start;
+  }
+}
